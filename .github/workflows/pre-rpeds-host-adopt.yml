@@ -178,7 +178,7 @@ jobs:
       - name: Run end-to-end P0 quickstart
         run: python runtime/examples/quickstart.py
 
-      - name: Submit the host acceptance receipt as VERIFIED
+      - name: Submit the host package acceptance receipt as PACKAGE_ACCEPTED
         env:
           EVENT_ID: ${{ steps.fetch.outputs.event_id }}
           RELEASE_ID: ${{ steps.fetch.outputs.release_id }}
@@ -213,7 +213,7 @@ jobs:
             const payload = {
               event_id: process.env.EVENT_ID,
               host_id: process.env.HOST_ID,
-              adoption_state: "VERIFIED",
+              adoption_state: "PACKAGE_ACCEPTED",
               adapter_disposition: "DIRECT_COMPATIBLE",
               adapter_version: process.env.ADAPTER_VERSION,
               policy_refs: [
@@ -228,13 +228,13 @@ jobs:
               ],
               approval_refs: [],
               test_results: [
-                { check: "PRE_ARTIFACT_SHA256_READBACK", status: "PASS", evidence_ref: runUrl },
-                { check: "PRE_SOURCE_BLOB_PINS_37_AND_SKILLS_14", status: "PASS", evidence_ref: runUrl },
-                { check: "RPEDS_SCHEMA_AND_SEMANTIC_GRAPH", status: "PASS", evidence_ref: runUrl },
-                { check: "ASFREE_PACKAGE_VALIDATION", status: "PASS", evidence_ref: runUrl },
-                { check: "ASFREE_RUNTIME_REGRESSION", status: "PASS", evidence_ref: runUrl },
-                { check: "RPEDS_FOUR_MODULE_AND_AUTHORITY_PRESERVATION", status: "PASS", evidence_ref: runUrl },
-                { check: "PRIVATE_NONCOMMERCIAL_NONREDISTRIBUTION_SCOPE", status: "PASS", evidence_ref: runUrl }
+                { check: "PRE_ARTIFACT_SHA256_READBACK", scope: "PACKAGE_CI", status: "PASS", evidence_ref: runUrl },
+                { check: "PRE_SOURCE_BLOB_PINS_37_AND_SKILLS_14", scope: "PACKAGE_CI", status: "PASS", evidence_ref: runUrl },
+                { check: "RPEDS_SCHEMA_AND_SEMANTIC_GRAPH", scope: "PACKAGE_CI", status: "PASS", evidence_ref: runUrl },
+                { check: "ASFREE_PACKAGE_VALIDATION", scope: "PACKAGE_CI", status: "PASS", evidence_ref: runUrl },
+                { check: "ASFREE_RUNTIME_REGRESSION", scope: "PACKAGE_CI", status: "PASS", evidence_ref: runUrl },
+                { check: "RPEDS_FOUR_MODULE_AND_AUTHORITY_PRESERVATION", scope: "PACKAGE_CI", status: "PASS", evidence_ref: runUrl },
+                { check: "PRIVATE_NONCOMMERCIAL_NONREDISTRIBUTION_SCOPE", scope: "PACKAGE_CI", status: "PASS", evidence_ref: runUrl }
               ],
               pull_request_ref: process.env.GITHUB_SERVER_URL + "/" + process.env.GITHUB_REPOSITORY +
                 "/pull/" + process.env.PR_NUMBER,
@@ -260,7 +260,7 @@ jobs:
               body: JSON.stringify(payload)
             });
             const result = await response.json();
-            if (!response.ok || result.adoption_state !== "VERIFIED") {
+            if (!response.ok || result.adoption_state !== "PACKAGE_ACCEPTED") {
               throw new Error("Host adoption receipt rejected: " + JSON.stringify(result));
             }
             console.log(JSON.stringify({
