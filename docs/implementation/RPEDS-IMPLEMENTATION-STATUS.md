@@ -43,3 +43,11 @@ Current execution status must be read from the exact PR/CI run. Specification pr
 - PRE current package read-back: v0.1.5, release `pluginrel_6b095bf2f4308191bf7d46ce98da36f7`.
 - AFSA governs application to local SOP/authority/security/privacy/data boundaries; incompatible or authority-sensitive changes are adapted only under approved policy, held or quarantined.
 - This source amendment does not deploy a release registry, webhook/event consumer, host updater, persistent receipt store or cross-host runtime.
+
+
+## Package acceptance state correction — 2026-11-28
+
+- The A.S.F.R.E.E/RPEDS workflow now submits `PACKAGE_ACCEPTED` instead of `VERIFIED` for source, artifact and CI compatibility acceptance.
+- Every reported check is explicitly scoped as `PACKAGE_CI`. The receipt keeps `deployment_ref: null` and does not assert a live Plugin Creator installation or runtime invocation.
+- The HSO federation contract PR #65 adds the matching `PACKAGE_ACCEPTED` state and database migration. This A.S.F.R.E.E workflow change depends on that HSO contract being merged and deployed first.
+- A separate live-runtime acceptance will later use `VERIFIED` only with a deployment reference, runtime invocation reference, exact read-back, and passing `LIVE_HOST_RUNTIME` evidence.
